@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --gold-primary: #E5A93C;
+    --gold-light: #FDE68A;
+    --gold-dark: #B47818;
+    --gold-glow: rgba(229, 169, 60, 0.35);
+    --bg-dark: #07090E;
+    --card-surface: rgba(16, 22, 34, 0.7);
+  }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background-color: #07090E;
+    color: #E2E8F0;
+  }
+
+  h1, h2, h3, .font-luxury {
+    font-family: 'Cinzel', serif;
+  }
+
+  .font-script {
+    font-family: 'Dancing Script', cursive;
+  }
+
+  .font-editorial {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+/* Custom Luxury Gradients and Glassmorphism */
+.gold-gradient-text {
+  background: linear-gradient(135deg, #FFF6D5 0%, #F5C563 45%, #D48817 80%, #F8DF8C 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gold-border {
+  border: 1px solid rgba(229, 169, 60, 0.28);
+}
+
+.gold-glow-hover:hover {
+  box-shadow: 0 0 25px rgba(229, 169, 60, 0.25);
+  border-color: rgba(229, 169, 60, 0.6);
+}
+
+.glass-panel {
+  background: rgba(15, 20, 31, 0.72);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-panel-gold {
+  background: linear-gradient(135deg, rgba(20, 27, 43, 0.75) 0%, rgba(13, 17, 26, 0.85) 100%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(229, 169, 60, 0.2);
+}
+
+/* Smooth Luxury Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #080B11;
+}
+::-webkit-scrollbar-thumb {
+  background: #1E293B;
+  border-radius: 9999px;
+  border: 2px solid #080B11;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #D97706;
+}
+
+/* 3D Perspective and Animation Helpers */
+.perspective-1000 {
+  perspective: 1000px;
+}
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(1deg);
+  }
+}
+
+.animate-float {
+  animation: float 5s ease-in-out infinite;
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.4;
+    filter: drop-shadow(0 0 15px rgba(245, 197, 99, 0.3));
+  }
+  50% {
+    opacity: 0.8;
+    filter: drop-shadow(0 0 30px rgba(245, 197, 99, 0.6));
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 3s ease-in-out infinite;
+}
