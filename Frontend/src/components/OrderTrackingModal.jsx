@@ -32,8 +32,6 @@ const DEMO_ORDERS = {
 };
 
 export default function OrderTrackingModal({ isOpen, onClose }) {
-  if (!isOpen) return null;
-
   const [searchQuery, setSearchQuery] = useState('');
   const [trackedOrder, setTrackedOrder] = useState(DEMO_ORDERS['9980761940']);
   const [searched, setSearched] = useState(false);
@@ -64,6 +62,8 @@ export default function OrderTrackingModal({ isOpen, onClose }) {
       setTrackedOrder(null);
     }
   };
+
+  if (!isOpen) return null;
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/85 backdrop-blur-md overflow-y-auto">

@@ -24,7 +24,7 @@ export const PRODUCTS = [
     reviewsCount: 384,
     badge: 'Bestseller 🔥',
     customType: 'mug',
-    image: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=80',
+    image: '/products/magic-mug.jpg',
     description: 'Transform every morning coffee into an emotional memory. Made from high-grade ceramic with thermal-sensitive pigment that reveals your high-resolution custom photo & quote seamlessly.',
     features: ['Heat Sensitive Thermal Coating', 'Glossy Ceramic Finish', '325ml Standard Capacity', 'Microwave Safe', 'High-Density Sublimation Print'],
     customOptions: {
@@ -66,7 +66,7 @@ export const PRODUCTS = [
     reviewsCount: 290,
     badge: 'Popular 👕',
     customType: 'tshirt',
-    image: 'https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=800&q=80',
+    image: '/mockups/mockup-jersey.jpg',
     description: 'Ultra-soft 220 GSM super combed cotton t-shirt with Direct-to-Film (DTF) vibrancy that survives 50+ washes without cracking or fading. Perfect for pre-wedding shoots, birthdays, and anniversaries.',
     features: ['220 GSM 100% Combed Cotton', 'Bio-Washed & Pre-Shrunk', 'Seamless Double Stitching', 'Ultra HD Direct-to-Film (DTF) Print'],
     customOptions: {
@@ -88,7 +88,7 @@ export const PRODUCTS = [
     reviewsCount: 178,
     badge: 'Luxury Stone 🗿',
     customType: 'stone',
-    image: 'https://images.unsplash.com/photo-1579783902614-a3fb3927b675?auto=format&fit=crop&w=800&q=80',
+    image: '/products/rock-slate.jpg',
     description: 'Raw, rustic and timeless. Real natural metamorphic rock sliced and treated with sublimation gloss layer for eternal memory preservation. Includes two sturdy desktop display stands.',
     features: ['100% Authentic Natural Slate Stone', 'Chiseled Edges (Each piece is unique)', 'Scratch & Waterproof High Gloss Finish', 'Includes 2 Desktop Display Pedestals'],
     customOptions: {
@@ -150,7 +150,7 @@ export const PRODUCTS = [
     reviewsCount: 198,
     badge: 'Tech & Style 💧',
     customType: 'bottle',
-    image: 'https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=800&q=80',
+    image: '/products/sipper-bottles.jpg',
     description: 'Keep your beverages hot for 12 hours or ice-cold for 24 hours. Custom laser engraved or full-color UV printed with your name, quote or portrait.',
     features: ['Touch LCD Real-Time Temp Display', 'Food Grade 304 Stainless Steel', 'Vacuum Double-Wall Insulation', 'Leak-Proof BPA-Free Silicone Seal'],
     customOptions: {
@@ -161,17 +161,36 @@ export const PRODUCTS = [
     }
   },
   {
+    id: 'prod-mousepad-075',
+    name: 'Custom HD Photo Desk & Gaming Mousepad',
+    category: 'all',
+    tagline: 'Silky micro-textured cloth with vibrant thermal sublimation & non-slip rubber.',
+    price: 249,
+    originalPrice: 499,
+    rating: 4.9,
+    reviewsCount: 312,
+    badge: 'Desk Essential 💻',
+    customType: 'mousepad',
+    image: '/products/mousepad.jpg',
+    description: 'Ultra-smooth surface for gaming and office. Heat-treated micro-weave fabric with vibrant sublimation photo that never fades, backed with natural non-slip rubber base.',
+    features: ['Micro-Woven Textile Surface', 'Non-Slip Natural Rubber Base', 'Anti-Fray Stitched Edges', 'Water & Dust Resistant'],
+    customOptions: {
+      hasImageUpload: true,
+      hasCustomText: true
+    }
+  },
+  {
     id: 'prod-keychain-08',
     name: 'Spotify Code & Acrylic Heart Metal Keychain',
     category: 'keychains',
     tagline: 'Carry your loved one and your favorite song everywhere you go.',
-    price: 199,
-    originalPrice: 399,
+    price: 149,
+    originalPrice: 299,
     rating: 4.9,
     reviewsCount: 650,
     badge: 'Budget Favorite 🔑',
     customType: 'keychain',
-    image: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80',
+    image: '/products/keychains.jpg',
     description: 'Compact yet intensely meaningful. Laser-cut crystal acrylic with scannable Spotify song code and high-resolution couple photo encapsulated inside anti-scratch resin.',
     features: ['Crystal-Clear Diamond Edge Acrylic', 'Scannable Spotify Audio Code', 'Rust-Resistant Reinforced Chrome Ring', 'Pocket-Friendly Ultra Lightweight'],
     customOptions: {

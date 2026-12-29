@@ -1,6 +1,6 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import ProductCard from './ProductCard';
-import { CATEGORIES, PRODUCTS } from '../data/products';
+import { CATEGORIES, PRODUCTS as LOCAL_PRODUCTS } from '../data/products';
 import { Search, SlidersHorizontal, Sparkles } from 'lucide-react';
 
 export default function ProductGrid({ 
@@ -10,12 +10,28 @@ export default function ProductGrid({
   onAddToCart,
   onViewDetail
 }) {
+  const [productsList, setProductsList] = useState(LOCAL_PRODUCTS);
   const [searchQuery, setSearchQuery] = useState('');
   const [sortBy, setSortBy] = useState('popular');
 
+  // Fetch live products from backend if available, fallback to authentic local catalog
+  useEffect(() => {
+    fetch('http://localhost:5000/api/products')
+      .then(res => res.json())
+      .then(data => {
+        if (data.success && data.data && data.data.length > 0) {
+          setProductsList(data.data);
+        }
+      })
+      .catch(() => {
+        // Fallback to local catalog silently (Zero-downtime)
+        setProductsList(LOCAL_PRODUCTS);
+      });
+  }, []);
+
   // Filter & Sort computation (Fast client-side, zero lag)
   const filteredProducts = useMemo(() => {
-    let result = [...PRODUCTS];
+    let result = [...productsList];
 
     // Filter by Category
     if (activeCategory && activeCategory !== 'all') {
@@ -27,8 +43,8 @@ export default function ProductGrid({
       const q = searchQuery.toLowerCase();
       result = result.filter(p => 
         p.name.toLowerCase().includes(q) || 
-        p.tagline.toLowerCase().includes(q) ||
-        p.description.toLowerCase().includes(q)
+        (p.tagline && p.tagline.toLowerCase().includes(q)) ||
+        (p.description && p.description.toLowerCase().includes(q))
       );
     }
 
@@ -42,7 +58,7 @@ export default function ProductGrid({
     }
 
     return result;
-  }, [activeCategory, searchQuery, sortBy]);
+  }, [productsList, activeCategory, searchQuery, sortBy]);
 
   return (
     <section id="products" className="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
@@ -114,7 +130,7 @@ export default function ProductGrid({
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
           {filteredProducts.map(product => (
             <ProductCard
-              key={product.id}
+              key={product._id || product.id}
               product={product}
               onCustomize={onCustomize}
               onAddToCart={onAddToCart}

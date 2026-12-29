@@ -11,6 +11,7 @@ import OrderTrackingModal from './components/OrderTrackingModal';
 import CartDrawer from './components/CartDrawer';
 import CheckoutModal from './components/CheckoutModal';
 import AdminDashboardModal from './components/AdminDashboardModal';
+import PrintStudioModal from './components/PrintStudioModal';
 import FloatingActionBar from './components/FloatingActionBar';
 import { Sparkles, CheckCircle2 } from 'lucide-react';
 
@@ -19,6 +20,7 @@ export default function App() {
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isCustomizerOpen, setIsCustomizerOpen] = useState(false);
   const [customizerProduct, setCustomizerProduct] = useState('mug');
+  const [isPrintStudioOpen, setIsPrintStudioOpen] = useState(false);
   
   // Product Detail Modal & Order Tracking state
   const [selectedProductForDetail, setSelectedProductForDetail] = useState(null);
@@ -178,6 +180,7 @@ export default function App() {
         cartCount={totalCartCount}
         onOpenCart={() => setIsCartOpen(true)}
         onOpenCustomizer={handleOpenCustomizer}
+        onOpenPrintStudio={() => setIsPrintStudioOpen(true)}
         onOpenTracking={() => setIsTrackingModalOpen(true)}
         onSelectCategory={handleSelectCategory}
         activeCategory={activeCategory}
@@ -224,57 +227,77 @@ export default function App() {
       />
 
       {/* Product Quick View / Detail Modal */}
-      <ProductDetailModal
-        product={selectedProductForDetail}
-        isOpen={isDetailModalOpen}
-        onClose={() => setIsDetailModalOpen(false)}
-        onCustomize={handleOpenCustomizer}
-        onAddToCart={handleAddToCart}
-      />
+      {isDetailModalOpen && (
+        <ProductDetailModal
+          product={selectedProductForDetail}
+          isOpen={isDetailModalOpen}
+          onClose={() => setIsDetailModalOpen(false)}
+          onCustomize={handleOpenCustomizer}
+          onAddToCart={handleAddToCart}
+        />
+      )}
 
       {/* Live Order Tracking Modal */}
-      <OrderTrackingModal
-        isOpen={isTrackingModalOpen}
-        onClose={() => setIsTrackingModalOpen(false)}
-      />
+      {isTrackingModalOpen && (
+        <OrderTrackingModal
+          isOpen={isTrackingModalOpen}
+          onClose={() => setIsTrackingModalOpen(false)}
+        />
+      )}
 
       {/* Interactive 3D Live Customizer Modal */}
-      <LiveCustomizerModal
-        isOpen={isCustomizerOpen}
-        onClose={() => setIsCustomizerOpen(false)}
-        initialProduct={customizerProduct}
-        onAddToCart={handleAddToCart}
-      />
+      {isCustomizerOpen && (
+        <LiveCustomizerModal
+          isOpen={isCustomizerOpen}
+          onClose={() => setIsCustomizerOpen(false)}
+          initialProduct={customizerProduct}
+          onAddToCart={handleAddToCart}
+        />
+      )}
 
       {/* Slide-out Cart Drawer */}
-      <CartDrawer
-        isOpen={isCartOpen}
-        onClose={() => setIsCartOpen(false)}
-        cartItems={cartItems}
-        onUpdateQuantity={handleUpdateQuantity}
-        onRemoveItem={handleRemoveItem}
-        onClearCart={() => setCartItems([])}
-        onOpenCheckout={handleOpenCheckout}
-      />
+      {isCartOpen && (
+        <CartDrawer
+          isOpen={isCartOpen}
+          onClose={() => setIsCartOpen(false)}
+          cartItems={cartItems}
+          onUpdateQuantity={handleUpdateQuantity}
+          onRemoveItem={handleRemoveItem}
+          onClearCart={() => setCartItems([])}
+          onOpenCheckout={handleOpenCheckout}
+        />
+      )}
 
       {/* Instant Seamless Checkout Modal (UPI QR / WhatsApp / COD) */}
-      <CheckoutModal
-        isOpen={isCheckoutModalOpen}
-        onClose={() => setIsCheckoutModalOpen(false)}
-        cartItems={cartItems}
-        grandTotal={checkoutData.grandTotal}
-        includeGiftWrap={checkoutData.includeGiftWrap}
-        deliveryCost={checkoutData.deliveryCost}
-        onOrderSuccess={handleOrderSuccess}
-      />
+      {isCheckoutModalOpen && (
+        <CheckoutModal
+          isOpen={isCheckoutModalOpen}
+          onClose={() => setIsCheckoutModalOpen(false)}
+          cartItems={cartItems}
+          grandTotal={checkoutData.grandTotal}
+          includeGiftWrap={checkoutData.includeGiftWrap}
+          deliveryCost={checkoutData.deliveryCost}
+          onOrderSuccess={handleOrderSuccess}
+        />
+      )}
 
       {/* Studio Command Center / Admin Dashboard Modal */}
-      <AdminDashboardModal
-        isOpen={isAdminModalOpen}
-        onClose={() => setIsAdminModalOpen(false)}
-        orders={ordersList}
-        onUpdateOrderStatus={handleUpdateOrderStatus}
-      />
+      {isAdminModalOpen && (
+        <AdminDashboardModal
+          isOpen={isAdminModalOpen}
+          onClose={() => setIsAdminModalOpen(false)}
+          orders={ordersList}
+          onUpdateOrderStatus={handleUpdateOrderStatus}
+        />
+      )}
+
+      {/* Sublimation Print Studio (A4 Sheet Layout Designer) */}
+      {isPrintStudioOpen && (
+        <PrintStudioModal
+          isOpen={isPrintStudioOpen}
+          onClose={() => setIsPrintStudioOpen(false)}
+        />
+      )}
 
     </div>
   );

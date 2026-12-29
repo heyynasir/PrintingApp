@@ -14,21 +14,19 @@ import {
 import { CLIENT_CONTACT } from '../data/products';
 
 export default function ProductDetailModal({ product, isOpen, onClose, onCustomize, onAddToCart }) {
-  if (!isOpen || !product) return null;
-
   const [selectedSize, setSelectedSize] = useState(
-    product.customOptions?.sizes ? product.customOptions.sizes[1] || product.customOptions.sizes[0] : null
+    product?.customOptions?.sizes ? product.customOptions.sizes[1] || product.customOptions.sizes[0] : null
   );
   const [selectedColor, setSelectedColor] = useState(
-    product.customOptions?.colors ? product.customOptions.colors[0] : null
+    product?.customOptions?.colors ? product.customOptions.colors[0] : null
   );
   const [quantity, setQuantity] = useState(1);
   const [pincode, setPincode] = useState('');
   const [deliveryResult, setDeliveryResult] = useState(null);
 
-  const discountPercent = Math.round(
-    ((product.originalPrice - product.price) / product.originalPrice) * 100
-  );
+  const discountPercent = product?.originalPrice && product?.price
+    ? Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)
+    : 0;
 
   const handleCheckPincode = (e) => {
     e.preventDefault();
@@ -56,6 +54,8 @@ export default function ProductDetailModal({ product, isOpen, onClose, onCustomi
 
     window.open(`https://wa.me/91${CLIENT_CONTACT.phone1}?text=${encodeURIComponent(text)}`, '_blank');
   };
+
+  if (!isOpen || !product) return null;
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/85 backdrop-blur-md overflow-y-auto">

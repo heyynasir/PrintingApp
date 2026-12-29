@@ -24,8 +24,6 @@ export default function CheckoutModal({
   deliveryCost,
   onOrderSuccess 
 }) {
-  if (!isOpen) return null;
-
   // Checkout Steps: 'details' -> 'payment' -> 'confirmed'
   const [step, setStep] = useState('details');
 
@@ -133,6 +131,8 @@ export default function CheckoutModal({
 
     window.open(`https://wa.me/91${CLIENT_CONTACT.phone1}?text=${encodeURIComponent(text)}`, '_blank');
   };
+
+  if (!isOpen) return null;
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/85 backdrop-blur-md overflow-y-auto">
@@ -467,3 +467,4 @@ export default function CheckoutModal({
     </div>
   );
 }
+

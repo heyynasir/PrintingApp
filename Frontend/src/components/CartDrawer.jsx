@@ -24,8 +24,6 @@ export default function CartDrawer({
   onClearCart,
   onOpenCheckout 
 }) {
-  if (!isOpen) return null;
-
   const [includeGiftWrap, setIncludeGiftWrap] = useState(true);
 
   // Price calculations
@@ -58,6 +56,8 @@ export default function CartDrawer({
     const encoded = encodeURIComponent(orderDetails);
     window.open(`https://wa.me/91${CLIENT_CONTACT.phone1}?text=${encoded}`, '_blank');
   };
+
+  if (!isOpen) return null;
 
   return (
     <div className="fixed inset-0 z-50 overflow-hidden">

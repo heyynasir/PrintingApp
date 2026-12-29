@@ -18,8 +18,6 @@ import {
 import { CLIENT_CONTACT } from '../data/products';
 
 export default function AdminDashboardModal({ isOpen, onClose, orders, onUpdateOrderStatus }) {
-  if (!isOpen) return null;
-
   const [isAdminAuthenticated, setIsAdminAuthenticated] = useState(false);
   const [pinInput, setPinInput] = useState('');
   const [activeTab, setActiveTab] = useState('all'); // 'all' | 'received' | 'in_printing' | 'shipped'
@@ -35,7 +33,8 @@ export default function AdminDashboardModal({ isOpen, onClose, orders, onUpdateO
     }
   };
 
-  const filteredOrders = orders.filter((ord) => {
+  const safeOrders = orders || [];
+  const filteredOrders = safeOrders.filter((ord) => {
     if (activeTab !== 'all' && ord.status !== activeTab) return false;
     if (filterSearch.trim()) {
       const q = filterSearch.toLowerCase();
@@ -48,9 +47,11 @@ export default function AdminDashboardModal({ isOpen, onClose, orders, onUpdateO
     return true;
   });
 
-  const totalRevenue = orders.reduce((acc, o) => acc + (o.grandTotal || 0), 0);
-  const inPrintingCount = orders.filter(o => o.status === 'in_printing').length;
-  const newOrdersCount = orders.filter(o => o.status === 'received').length;
+  const totalRevenue = safeOrders.reduce((acc, o) => acc + (o.grandTotal || 0), 0);
+  const inPrintingCount = safeOrders.filter(o => o.status === 'in_printing').length;
+  const newOrdersCount = safeOrders.filter(o => o.status === 'received').length;
+
+  if (!isOpen) return null;
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/85 backdrop-blur-md overflow-y-auto">
@@ -287,3 +288,4 @@ export default function AdminDashboardModal({ isOpen, onClose, orders, onUpdateO
     </div>
   );
 }
+
